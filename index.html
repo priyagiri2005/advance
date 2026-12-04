@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Advanced Digital Media Forensics</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            MEDIA<span>FORENSICS</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#analysis">Analysis</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+
+        <h1>
+            Advanced Digital <span>Media Forensics</span>
+        </h1>
+
+        <p>
+            An intelligent digital forensic platform to examine
+            media files, analyze image authenticity and identify
+            possible signs of digital manipulation.
+        </p>
+
+    </section>
+
+    <!-- Main Container -->
+    <main class="container">
+
+        <!-- Dashboard -->
+        <section id="analysis">
+
+            <h2 class="section-title">Forensic Analysis Dashboard</h2>
+
+            <p class="section-subtitle">
+                Upload an image to begin digital forensic examination.
+            </p>
+
+            <div class="dashboard-grid">
+
+                <div class="stat-card">
+                    <h2>01</h2>
+                    <p>Upload Media</p>
+                </div>
+
+                <div class="stat-card">
+                    <h2>02</h2>
+                    <p>Forensic Analysis</p>
+                </div>
+
+                <div class="stat-card">
+                    <h2>03</h2>
+                    <p>Generate Report</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Upload Section -->
+        <section class="card">
+
+            <h3>Upload Media File</h3>
+
+            <p>
+                Select an image file for forensic examination.
+                Supported formats: JPG, JPEG and PNG.
+            </p>
+
+            <form action="/analyze" method="POST"
+                  enctype="multipart/form-data">
+
+                <div class="upload-box">
+
+                    <div class="upload-icon">📁</div>
+
+                    <h3>Select Your Image</h3>
+
+                    <p>Choose an image from your device</p>
+
+                    <input
+                        type="file"
+                        name="file"
+                        id="fileInput"
+                        accept=".jpg,.jpeg,.png"
+                        required
+                    >
+
+                    <img
+                        id="imagePreview"
+                        class="preview-image"
+                        style="display:none;"
+                        alt="Selected image preview"
+                    >
+
+                </div>
+
+                <br>
+
+                <button type="submit" class="btn">
+                    Start Forensic Analysis
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Analysis Information -->
+        <section class="card">
+
+            <h3>Analysis Features</h3>
+
+            <div class="dashboard-grid">
+
+                <div>
+                    <h3>🔍 Image Analysis</h3>
+                    <p>
+                        Examine image properties and identify
+                        potential manipulation indicators.
+                    </p>
+                </div>
+
+                <div>
+                    <h3>🧬 Metadata Analysis</h3>
+                    <p>
+                        Extract available image metadata such
+                        as format, dimensions and file details.
+                    </p>
+                </div>
+
+                <div>
+                    <h3>🛡️ Authenticity Check</h3>
+                    <p>
+                        Evaluate forensic indicators to help
+                        assess image authenticity.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Result Section -->
+        {% if result %}
+
+        <section class="result-box">
+
+            <h2 class="section-title">
+                Forensic Analysis Results
+            </h2>
+
+            {% if filename %}
+                <p><strong>File Name:</strong> {{ filename }}</p>
+            {% endif %}
+
+            {% if result is mapping %}
+
+                {% for key, value in result.items() %}
+
+                    <div class="result-item">
+                        <strong>{{ key | replace('_', ' ') | title }}</strong>
+                        <span>{{ value }}</span>
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>{{ result }}</p>
+
+            {% endif %}
+
+        </section>
+
+        {% endif %}
+
+        <!-- About Section -->
+        <section class="card" id="about">
+
+            <h2>About This Project</h2>
+
+            <p>
+                Advanced Digital Media Forensics is a BCA-level
+                academic project designed to demonstrate how
+                digital image examination can help identify
+                possible signs of manipulation.
+            </p>
+
+            <br>
+
+            <p>
+                The system combines Python-based forensic
+                techniques with a web-based interface to
+                present analysis results in an understandable format.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <p>
+            © 2026 Advanced Digital Media Forensics
+        </p>
+
+        <p>
+            Academic Project | Digital Image Authentication
+        </p>
+
+    </footer>
+
+    <!-- Image Preview Script -->
+    <script>
+
+        const fileInput = document.getElementById("fileInput");
+        const imagePreview = document.getElementById("imagePreview");
+
+        fileInput.addEventListener("change", function () {
+
+            const file = this.files[0];
+
+            if (file) {
+
+                if (!file.type.startsWith("image/")) {
+                    alert("Please select a valid image file.");
+                    this.value = "";
+                    imagePreview.style.display = "none";
+                    return;
+                }
+
+                imagePreview.src = URL.createObjectURL(file);
+                imagePreview.style.display = "block";
+
+            } else {
+
+                imagePreview.style.display = "none";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
